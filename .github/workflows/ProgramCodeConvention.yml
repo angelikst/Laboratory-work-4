@@ -1,0 +1,16 @@
+name: Program Code Convention
+on:
+  push:
+    branches: main
+    paths:
+      - ProgramCode.cs
+jobs:
+  CSharpLint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Print .NET Version
+        run: dotnet --version
+      - name: Lint ProgramCode.cs
+        run: dotnet format whitespace --folder --include ProgramCode.cs --verify-no-changes -v diag
